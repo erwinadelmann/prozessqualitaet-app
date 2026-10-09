@@ -1,0 +1,4 @@
+# Sicherungen und Datenbank-Dateien nie mitveröffentlichen
+_backup-*
+*.sql
+.DS_Store

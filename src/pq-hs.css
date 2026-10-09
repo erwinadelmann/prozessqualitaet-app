@@ -1,0 +1,74 @@
+/* Prozessqualität im Gewand der Hypnosystemik-App: Abstimmung der bestehenden Bausteine. */
+:root{
+  --primary:#2f6d92; --primary-d:#1f4d69; --secondary:#79c2e6; --accent:#d1b28a;
+  --terracotta:#a8503a; --bg:#edf1f5; --card-bg:#fbfcfd; --ink:#131b21; --muted:#6d7d86; --muted-text:#4f5f68; --sage:#a0b4bd;
+}
+html{font-size:18px;}
+body{margin:0;padding:0;}
+#root{min-height:100vh;}
+
+/* die alte Kopfzeile aus App.css darf den neuen Kopf nicht überlagern */
+header.hero h1{font-size:2.9rem;margin:0;}
+@media(max-width:600px){header.hero h1{font-size:2.1rem;}}
+header.hero p.claim{font-family:'Lora',serif;}
+
+/* Hauptbereich: wie Hypnosystemik, nicht die schmale Spalte aus App.css */
+main.hs-main{max-width:none;margin:0;padding:30px 0 60px;min-height:60vh;}
+main.hs-main>.wrap{max-width:1320px;}
+
+/* Kontofunktionen des Zugangstors sitzen im Kopf, nicht als schwebender Knopf */
+#zt-knopf,.zt-knopf.zt-zg{display:none!important;}
+
+/* Kopf je Bereich */
+.pq-kopf{margin-bottom:18px;}
+.pq-kopf .lead{margin-bottom:8px;}
+
+/* bestehende Bausteine bündig in die neue Fläche setzen */
+.pq-baustein{--content-max:100%;}
+.pq-baustein main,.pq-baustein .wf-inhalt{max-width:none;padding:0;margin:0;}
+.pq-baustein header{background:none;color:inherit;padding:0;}
+.pq-baustein .card{border-radius:14px;border:none;box-shadow:0 2px 8px rgba(0,40,60,.07);transition:.2s;}
+.pq-baustein .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,40,60,.14);}
+
+/* Suche */
+.pq-suchknopf{font-family:'Montserrat',sans-serif;}
+.pq-suche{background:var(--flaeche);border-radius:16px;padding:18px 20px;box-shadow:0 2px 14px rgba(0,40,60,.07);margin-bottom:24px;}
+.pq-suche input[type=search]{font-size:1.05rem;}
+.pq-treffer{display:grid;gap:8px;margin-top:12px;max-height:60vh;overflow:auto;}
+.pq-treffer .liste-karte{text-align:left;border:none;width:100%;cursor:pointer;font:inherit;}
+.pq-treffer .t small{display:block;}
+.pq-snippet{display:block;font-size:.88rem;color:var(--ink2);margin-top:2px;}
+
+/* Blättern */
+nav.blaettern{margin-top:34px;align-items:center;}
+nav.blaettern .btn{max-width:100%;}
+@media(max-width:600px){nav.blaettern{flex-direction:column;}nav.blaettern .btn{width:100%;}nav.blaettern span:empty{display:none;}}
+
+/* Seitenleiste: Zähler fälliger Fragen */
+.sl-zahl{margin-left:auto;background:var(--terracotta);color:#fff;border-radius:10px;font-size:.66rem;padding:1px 7px;}
+.sl-link.an .sl-zahl{background:rgba(255,255,255,.25);}
+
+/* Lernspiel „Wofür ist er gut?“ */
+.wahlliste{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:6px;}
+.wahlliste .paar{display:flex;flex-direction:column;gap:2px;}
+.wahlliste .paar b{font-family:'Playfair Display',serif;color:var(--primary-d);}
+.wahlliste .paar small{font-family:'Montserrat',sans-serif;font-size:.72rem;color:var(--grey);}
+.wahlliste .paar:disabled{cursor:default;}
+.lernraum input[type=text]{margin-bottom:6px;}
+.lernraum .label{display:block;}
+.evidenzgitter .kachel{cursor:default;}
+.evidenzgitter .kachel:hover{transform:none;}
+.evidenzgitter .meta{margin-top:6px;}
+
+/* Hauptkategorien: dezente Bewegung beim Überfahren */
+.kachel,.liste-karte{transition:transform .2s,box-shadow .2s;}
+
+/* Gold-Pille der Navigation entspricht dem Sitzungsbegleiter der Hypnosystemik */
+.sb-schwebe em{font-style:normal;}
+
+/* keine Seitwärtsbewegung auf kleinen Geräten */
+html,body{overflow-x:hidden;}
+.lernraum .modulmarke{margin-bottom:12px;}
+.hero .claim{max-width:980px;}
+.hero .pq-claim2{font-size:1rem;opacity:.88;margin-top:-10px;}
+@media(max-width:600px){.hero .pq-claim2{font-size:.95rem;}}

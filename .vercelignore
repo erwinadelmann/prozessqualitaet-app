@@ -1,0 +1,11 @@
+# Veröffentlicht wird ausschließlich die Anmeldeseite aus deploy-geschuetzt.
+# Die App selbst liegt geschützt in der Datenbank (Zugangstor).
+api
+src
+public
+ero_langlotz
+dist
+node_modules
+*.sql
+*.md
+deploy-geschuetzt/_backup-*

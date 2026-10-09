@@ -1,0 +1,205 @@
+/* ===============================================================
+   Gestaltung nach dem Vorbild der App „Wahlfreiheit“
+   Ruhiges Stahlblau, Verlauf im Kopf, der Inhalt liegt als Karte
+   auf dem Verlauf. Das Petrol der Marke bleibt als Akzent.
+   Schriften: Playfair Display, Lora, Montserrat, Open Sans.
+   =============================================================== */
+
+:root{
+  --primary:#1c5f86;
+  --stahl:#2f6d92;
+  --stahl-tief:#1f4d69;
+  --petrol:#006f6a;
+  --secondary:#4edad9;
+  --accent:#d1b28a;
+  --terracotta:#b65c43;
+  --bg:#eef2f6;
+  --background:#eef2f6;
+  --card-bg:#ffffff;
+  --karte:#fbfcfe;
+  --ink:#14212b;
+  --muted-text:#4a5c68;
+  --linie:#d2dbe2;
+  --linie-still:#e3e9ee;
+  --hero-von:#3a7ea8;
+  --hero-mitte:#235a7d;
+  --hero-bis:#123449;
+  --schatten:0 2px 8px rgba(16,46,68,.08);
+  --schatten-hoch:0 12px 28px rgba(16,46,68,.16);
+  --leiste-breite:300px;
+  --verlauf:linear-gradient(150deg,var(--hero-von) 0%,var(--hero-mitte) 55%,var(--hero-bis) 100%);
+}
+
+html{ overflow-x:clip; -webkit-text-size-adjust:100%; }
+body{ overflow-x:clip; background:var(--bg); color:var(--ink); -webkit-tap-highlight-color:transparent; }
+h1,h2,h3{ font-weight:600; text-wrap:balance; }
+p,li{ hyphens:auto; -webkit-hyphens:auto; text-wrap:pretty; }
+img,video,iframe{ max-width:100%; }
+:focus-visible{ outline:2px solid var(--stahl); outline-offset:3px; border-radius:3px; }
+@media (max-width:1024px){ input,textarea,select{ font-size:16px; } }
+
+.wf-app{ min-height:100vh; }
+.wf-seite{ min-width:0; }
+@media (min-width:1100px){ .wf-seite{ margin-left:var(--leiste-breite); } }
+
+/* ---------- Kopf ---------- */
+.wf-hero{
+  background:var(--verlauf); color:#fff;
+  padding:calc(14px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right)) 104px max(20px,env(safe-area-inset-left));
+  position:relative;
+}
+.wf-hero.tief{ padding-bottom:120px; }
+.wf-hero-zeile,.wf-hero-inhalt{ max-width:1080px; margin:0 auto; }
+.wf-hero-zeile{ display:flex; align-items:center; gap:12px; min-height:48px; }
+.wf-marke{ display:flex; align-items:center; gap:12px; background:none; border:0; color:#fff; padding:3px 6px; border-radius:10px; min-width:0; transition:background .2s; }
+.wf-marke:hover{ background:rgba(255,255,255,.07); }
+.wf-marke img{ width:46px; height:46px; border-radius:999px; object-fit:cover; box-shadow:0 0 0 1px rgba(255,255,255,.35),0 2px 8px rgba(0,0,0,.25); flex-shrink:0; }
+.wf-marke span{ font:600 .78rem 'Montserrat',sans-serif; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.8); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.wf-hero-rechts{ margin-left:auto; display:flex; align-items:center; gap:12px; min-width:0; }
+.wf-zug{ font:600 .74rem 'Montserrat',sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.wf-zugaenge{ background:#fff; color:var(--stahl-tief); border:0; border-radius:999px; padding:.5rem 1rem; font:600 .78rem 'Montserrat',sans-serif; box-shadow:0 4px 14px rgba(0,0,0,.18); transition:transform .18s; white-space:nowrap; }
+.wf-zugaenge:hover{ transform:translateY(-2px); }
+.wf-hero h1{ color:#fff; font-size:2rem; line-height:1.15; margin:26px 0 0; max-width:780px; }
+.wf-hero-inhalt > p{ color:rgba(255,255,255,.78); font-size:1.02rem; line-height:1.6; margin:14px 0 0; max-width:680px; }
+@media (min-width:700px){ .wf-hero h1{ font-size:2.65rem; } }
+
+.wf-menue-knopf{ width:46px; height:46px; border-radius:14px; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.14); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); display:flex; flex-direction:column; justify-content:center; align-items:center; gap:4px; flex-shrink:0; transition:transform .18s,border-color .18s; }
+.wf-menue-knopf i{ display:block; width:18px; height:2px; border-radius:2px; background:#fff; }
+.wf-menue-knopf:hover{ transform:translateY(-2px); border-color:#fff; }
+@media (min-width:1100px){ .wf-menue-knopf{ display:none; } }
+
+.wf-suche{ max-width:560px; margin:22px 0 0; }
+.wf-suche .global-search-box{ background:#fff; border-radius:999px; box-shadow:0 8px 24px rgba(8,30,46,.28); border:1px solid rgba(255,255,255,.3); }
+.wf-weiter{ margin-top:14px; display:inline-flex; align-items:center; gap:.4rem; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.28); color:rgba(255,255,255,.9); border-radius:999px; padding:.42rem .95rem; font:500 .8rem 'Montserrat',sans-serif; transition:background .18s,transform .18s; }
+.wf-weiter b{ color:#fff; font-weight:600; }
+.wf-weiter:hover{ background:rgba(255,255,255,.2); transform:translateY(-1px); }
+
+/* ---------- Inhalt als Karte auf dem Verlauf ---------- */
+.wf-inhalt{
+  --content-max:100%;
+  position:relative; max-width:1080px; margin:-72px auto 0;
+  background:var(--karte); border-radius:22px; box-shadow:var(--schatten-hoch);
+  border:1px solid var(--linie-still);
+  padding:10px 0 28px; min-height:40vh;
+}
+.wf-inhalt.wf-start{ padding:clamp(22px,4vw,48px); }
+@media (max-width:1120px){ .wf-inhalt{ margin-left:14px; margin-right:14px; } }
+@media (max-width:520px){ .wf-inhalt{ margin-left:10px; margin-right:10px; border-radius:18px; } }
+.wf-inhalt > main, .wf-inhalt .up-main, .wf-inhalt .ub-main{ max-width:100%; }
+
+/* ---------- Startseite ---------- */
+.wf-zugname{ font:600 .78rem 'Montserrat',sans-serif; letter-spacing:.18em; text-transform:uppercase; color:var(--stahl); margin:0; }
+.wf-petrol{ color:var(--petrol); }
+.wf-abschnitt{ margin-bottom:44px; }
+.wf-trenn{ border-top:1px solid var(--linie-still); padding-top:34px; }
+.wf-hinf{ font-family:'Open Sans',sans-serif; font-size:.95rem; color:var(--muted-text); margin:.5rem 0 0; max-width:640px; }
+.wf-wege{ display:grid; gap:20px; margin-top:20px; }
+@media (min-width:760px){ .wf-wege{ grid-template-columns:1fr 1fr; } }
+.wf-wegkarte,.wf-kernfeld{ border-radius:24px; padding:26px; display:flex; flex-direction:column; transition:transform .22s ease,box-shadow .22s ease; }
+.wf-wegkarte{ background:#fff; border:1px solid var(--linie); border-top:4px solid var(--petrol); box-shadow:var(--schatten); }
+.wf-kernfeld{ position:relative; overflow:hidden; color:#fff; background:var(--verlauf); box-shadow:var(--schatten-hoch); }
+.wf-kernfeld .wf-zugname{ color:rgba(255,255,255,.88); position:relative; }
+.wf-kernfeld-schein{ position:absolute; right:-90px; top:-90px; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle,rgba(78,218,217,.26),transparent 70%); pointer-events:none; }
+.wf-wegkarte h3,.wf-kernfeld h3{ font-size:1.55rem; line-height:1.25; margin:.5rem 0 0; position:relative; }
+.wf-wegkarte h3{ color:var(--stahl-tief); }
+.wf-kernfeld h3{ color:#fff; }
+.wf-wegkarte p,.wf-kernfeld p{ font-size:1rem; line-height:1.7; margin:.8rem 0 0; position:relative; }
+.wf-wegkarte p{ color:var(--muted-text); }
+.wf-kernfeld p{ color:rgba(255,255,255,.88); }
+.wf-kernfeld .wf-kernfeld-zahl{ font:600 .78rem 'Montserrat',sans-serif; letter-spacing:.06em; color:var(--secondary); }
+.wf-weg-fuss{ margin-top:auto; padding-top:24px; position:relative; }
+@media (prefers-reduced-motion:no-preference){
+  .wf-wegkarte:hover,.wf-kernfeld:hover{ transform:translateY(-3px); box-shadow:var(--schatten-hoch); }
+}
+
+.wf-knopf-haupt,.wf-knopf-hell{ display:inline-flex; align-items:center; gap:.5rem; border-radius:999px; padding:.8rem 1.4rem; font:600 .86rem 'Montserrat',sans-serif; letter-spacing:.02em; border:0; transition:transform .18s,box-shadow .18s,background .18s; }
+.wf-knopf-haupt{ background:linear-gradient(135deg,var(--stahl-tief) 0%,var(--hero-bis) 100%); color:#fff; box-shadow:var(--schatten); }
+.wf-knopf-haupt:hover{ background:linear-gradient(135deg,var(--stahl) 0%,var(--primary) 100%); box-shadow:var(--schatten-hoch); transform:translateY(-1px); }
+.wf-knopf-hell{ background:#fff; color:var(--hero-bis); }
+.wf-knopf-hell:hover{ transform:translateY(-1px); box-shadow:0 8px 20px rgba(0,0,0,.2); }
+.wf-pfeil{ display:inline-block; transition:transform .2s ease; }
+button:hover > .wf-pfeil, .wf-zugang:hover .wf-pfeil{ transform:translateX(4px); }
+
+.wf-tagesband{ display:grid; gap:18px; align-items:center; margin:-14px 0 44px; padding:24px 26px; border-radius:24px; background:color-mix(in srgb,var(--petrol) 8%,#fff); border:1px solid color-mix(in srgb,var(--petrol) 30%,var(--linie)); }
+@media (min-width:760px){ .wf-tagesband{ grid-template-columns:minmax(0,1fr) auto; gap:36px; } }
+.wf-tagesband h2{ font-size:1.5rem; color:var(--stahl-tief); margin:.45rem 0 0; }
+.wf-tagesband p{ color:var(--muted-text); margin:.5rem 0 0; font-size:1rem; line-height:1.7; }
+.wf-tagesband .wf-knopf-haupt{ justify-self:start; }
+
+.wf-raster{ display:grid; gap:14px; margin-top:20px; grid-template-columns:minmax(0,1fr); }
+@media (min-width:600px){ .wf-raster{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (min-width:1000px){ .wf-raster{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.wf-karte-still{ background:#fff; border:1px solid var(--linie-still); border-radius:14px; box-shadow:var(--schatten); }
+.wf-zugang{ display:block; text-align:left; padding:18px 18px 16px; color:var(--ink); transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease; width:100%; }
+@media (prefers-reduced-motion:no-preference){ .wf-zugang:hover{ transform:translateY(-2px); box-shadow:var(--schatten-hoch); border-color:var(--linie); } }
+.wf-zugang-kopf{ display:flex; align-items:center; gap:10px; }
+.wf-zugang-ic{ width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:rgba(47,109,146,.09); color:var(--stahl); flex-shrink:0; }
+.wf-zugang-ic svg{ width:17px; height:17px; }
+.wf-zugang-name{ font:600 1.08rem 'Playfair Display',serif; color:var(--ink); line-height:1.3; flex:1; min-width:0; }
+.wf-zahl{ font:600 .7rem 'Open Sans',sans-serif; background:rgba(47,109,146,.09); color:var(--stahl); border-radius:999px; padding:.1rem .5rem; }
+.wf-zugang .wf-pfeil{ color:var(--stahl); }
+.wf-zugang-text{ display:block; margin-top:.55rem; font-family:'Lora',serif; font-size:.95rem; line-height:1.6; color:var(--muted-text); }
+
+/* ---------- Blättern am Ende jedes Bereichs ---------- */
+.wf-blaettern{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:32px clamp(14px,3vw,28px) 0; padding-top:22px; border-top:1px solid var(--linie-still); }
+.wf-blaettern button{ text-align:left; background:#fff; border:1px solid var(--linie-still); border-radius:14px; padding:12px 16px; box-shadow:var(--schatten); transition:transform .18s,border-color .18s; min-width:0; }
+.wf-blaettern button.rechts{ text-align:right; }
+.wf-blaettern button:hover{ transform:translateY(-2px); border-color:var(--stahl); }
+.wf-blaettern small{ display:block; font:600 .68rem 'Montserrat',sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--muted-text); }
+.wf-blaettern b{ display:block; font:600 .95rem 'Playfair Display',serif; color:var(--stahl-tief); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* ---------- Seitenleiste ---------- */
+.wf-leiste{ position:fixed; z-index:80; top:0; bottom:0; left:0; width:min(var(--leiste-breite),86vw); background:var(--karte); border-right:1px solid var(--linie-still); overflow-y:auto; overscroll-behavior:contain; padding-bottom:calc(30px + env(safe-area-inset-bottom,0px)); transform:translateX(-102%); transition:transform .28s cubic-bezier(.22,.8,.3,1); box-shadow:var(--schatten-hoch); }
+.wf-leiste.offen{ transform:none; }
+.wf-schleier{ position:fixed; inset:0; z-index:79; background:color-mix(in srgb,var(--hero-bis) 62%,transparent); backdrop-filter:blur(3px); opacity:0; pointer-events:none; transition:opacity .22s; }
+.wf-schleier.an{ opacity:1; pointer-events:auto; }
+@media (min-width:1100px){
+  .wf-leiste{ transform:none; box-shadow:none; }
+  .wf-schleier,.wf-leiste-zu{ display:none; }
+}
+.wf-leiste-kopf{ position:relative; background:var(--verlauf); color:#fff; padding:calc(18px + env(safe-area-inset-top,0px)) 18px 20px; }
+.wf-leiste-marke{ display:flex; align-items:center; gap:10px; background:none; border:0; color:#fff; padding:2px; border-radius:10px; }
+.wf-leiste-marke img{ width:36px; height:36px; border-radius:999px; object-fit:cover; box-shadow:0 0 0 1px rgba(255,255,255,.35); }
+.wf-leiste-marke span{ font:600 .72rem 'Montserrat',sans-serif; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.8); }
+.wf-leiste-zu{ position:absolute; right:14px; top:calc(18px + env(safe-area-inset-top,0px)); width:34px; height:34px; border-radius:999px; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.12); color:#fff; font-size:1.2rem; line-height:1; }
+.wf-leiste-kopf b{ display:block; font:600 1.45rem 'Playfair Display',serif; margin-top:14px; }
+.wf-leiste-gruppe{ margin:18px 10px 0; }
+.wf-leiste-gruppe small{ display:block; font:600 .68rem 'Montserrat',sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--stahl); padding:0 10px 6px; }
+.wf-leiste-gruppe button{ position:relative; display:flex; gap:12px; width:100%; text-align:left; background:none; border:1px solid transparent; border-radius:12px; padding:9px 10px; margin-bottom:2px; color:var(--ink); transition:transform .18s ease-out,background-color .18s,border-color .18s,box-shadow .18s; }
+.wf-leiste-gruppe button::before{ content:''; position:absolute; left:0; top:9px; bottom:9px; width:3px; border-radius:2px; background:var(--stahl); transform:scaleY(0); transition:transform .2s ease-out; }
+.wf-leiste-gruppe button:hover{ transform:translateX(3px); background:#fff; border-color:var(--linie-still); box-shadow:var(--schatten); }
+.wf-leiste-gruppe button:hover::before,.wf-leiste-gruppe button.an::before{ transform:scaleY(1); }
+.wf-leiste-gruppe button.an{ background:#fff; border-color:var(--linie); box-shadow:var(--schatten); }
+.wf-nr{ font:600 .72rem 'Montserrat',sans-serif; color:var(--stahl); background:rgba(47,109,146,.08); border-radius:7px; padding:.15rem .4rem; height:fit-content; margin-top:2px; font-variant-numeric:tabular-nums; }
+.wf-leiste-gruppe button.an .wf-nr{ background:var(--stahl); color:#fff; }
+.wf-leiste-text{ min-width:0; }
+.wf-leiste-text b{ display:block; font:600 .9rem 'Montserrat',sans-serif; color:var(--stahl-tief); line-height:1.35; }
+.wf-leiste-text em{ display:block; font-style:normal; font-family:'Open Sans',sans-serif; font-size:.8rem; line-height:1.45; color:var(--muted-text); margin-top:2px; }
+@media (prefers-reduced-motion:reduce){ .wf-leiste,.wf-leiste-gruppe button,.wf-leiste-gruppe button::before{ transition:none; } }
+
+/* ---------- Fuß und Nach oben ---------- */
+.wf-fuss{ display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem 1rem; text-align:center; font-family:'Open Sans',sans-serif; font-size:.78rem; color:var(--muted-text); padding:28px 16px calc(30px + env(safe-area-inset-bottom,0px)); }
+.wf-fuss a{ color:var(--muted-text); text-decoration:none; border-bottom:1px solid var(--linie); }
+.wf-fuss a:hover{ color:var(--stahl); border-color:var(--stahl); }
+.wf-nach-oben{ position:fixed; z-index:60; right:calc(16px + env(safe-area-inset-right,0px)); bottom:calc(24px + env(safe-area-inset-bottom,0px)); width:46px; height:46px; border-radius:50%; border:1px solid var(--linie); background:var(--karte); color:var(--stahl-tief); font-size:1.1rem; box-shadow:var(--schatten-hoch); opacity:0; pointer-events:none; transform:translateY(10px); transition:opacity .25s,transform .25s,border-color .18s; }
+.wf-nach-oben.sichtbar{ opacity:1; pointer-events:auto; transform:none; }
+.wf-nach-oben:hover{ border-color:var(--stahl); }
+
+/* ---------- Bestehende Bereiche an das neue Kleid anpassen ---------- */
+.search-wrap,.picker-wrap,main,.up-main,.ub-main{ padding-left:clamp(14px,3vw,28px); padding-right:clamp(14px,3vw,28px); }
+.chip.active,.chip-active{ background:var(--stahl); border-color:var(--stahl); }
+.eyebrow{ color:var(--stahl); }
+
+@media print{ .wf-leiste,.wf-schleier,.wf-hero,.wf-nach-oben,.wf-blaettern{ display:none!important; } .wf-seite{ margin:0; } .wf-inhalt{ margin:0; box-shadow:none; border:0; } }
+
+/* Schmale Telefone: Kopf straffen, nichts abschneiden */
+@media (max-width:520px){
+  .wf-zug{ display:none; }
+  .wf-hero{ padding-bottom:92px; }
+  .wf-hero h1{ margin-top:18px; font-size:1.8rem; }
+  .wf-hero-inhalt > p{ font-size:.95rem; }
+  .wf-suche{ margin-top:16px; }
+  .wf-blaettern{ grid-template-columns:1fr; }
+  .wf-blaettern button.rechts{ text-align:left; }
+}
+.wf-leiste-kopf{ cursor:pointer; } .wf-leiste-kopf:hover b{ text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }

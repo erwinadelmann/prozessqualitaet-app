@@ -1,5 +1,5 @@
 header{
-  background:linear-gradient(135deg, var(--primary) 0%, #004a46 100%);
+  background:linear-gradient(135deg, var(--primary) 0%, #123449 100%);
   color:#f0f2f5;
   padding:2.6rem 2rem 0;
   position:relative;
@@ -131,7 +131,7 @@ header p.sub{
   font-family:'Open Sans', sans-serif; font-weight:600; font-size:0.66rem;
   background:rgba(255,255,255,0.14); color:inherit; opacity:0.85; padding:0.05rem 0.45rem; border-radius:999px;
 }
-.tab-btn.active .tab-count{ background:rgba(0,111,106,0.12); color:var(--primary); opacity:1; }
+.tab-btn.active .tab-count{ background:rgba(28,95,134,0.12); color:var(--primary); opacity:1; }
 
 .search-wrap{ max-width:var(--content-max); margin:0 auto; padding:1.4rem 1.5rem 0; }
 .search-box{
@@ -140,7 +140,7 @@ header p.sub{
   box-shadow:0 8px 24px rgba(0,20,18,0.14);
   padding:0.9rem 1.2rem;
   display:flex; align-items:center; gap:0.7rem;
-  border:1px solid rgba(0,111,106,0.12);
+  border:1px solid rgba(28,95,134,0.12);
 }
 .search-box svg{ flex-shrink:0; color:var(--primary); }
 .search-box input{
@@ -171,10 +171,10 @@ header p.sub{
    im Ruhezustand (nicht erst nach Klick), damit die sieben Tabs auf einen Blick
    unterscheidbar sind. 7 Sammlungen bei 6 Markenfarben im engeren Sinn (Background zählt
    nicht mit, zu hell für ein Farbfeld auf hellem Grund) - Verena König bekommt daher einen
-   dunkleren Primary-Ton (#004a46), der schon im Header-Gradient der App verwendet wird,
+   dunkleren Primary-Ton (#123449), der schon im Header-Gradient der App verwendet wird,
    keine neu erfundene Farbe außerhalb der bestehenden Palette. */
 .videothek-switch .chip{ border-width:1.5px; font-weight:600; }
-.videothek-switch .chip.vs-guntherschmidt{ border-color:var(--primary); color:var(--primary); background:rgba(0,111,106,0.08); }
+.videothek-switch .chip.vs-guntherschmidt{ border-color:var(--primary); color:var(--primary); background:rgba(28,95,134,0.08); }
 .videothek-switch .chip.vs-guntherschmidt.active{ background:var(--primary); border-color:var(--primary); color:#fff; }
 .videothek-switch .chip.vs-buddhaoma{ border-color:var(--terracotta); color:var(--terracotta); background:rgba(182,92,67,0.08); }
 .videothek-switch .chip.vs-buddhaoma.active{ background:var(--terracotta); border-color:var(--terracotta); color:#fff; }
@@ -186,8 +186,8 @@ header p.sub{
 .videothek-switch .chip.vs-juliabelke.active{ background:var(--muted); border-color:var(--muted); color:#fff; }
 .videothek-switch .chip.vs-alexanderhartmann{ border-color:var(--secondary); color:#0a6d67; background:rgba(78,218,217,0.18); }
 .videothek-switch .chip.vs-alexanderhartmann.active{ background:var(--secondary); border-color:var(--secondary); color:#04302d; }
-.videothek-switch .chip.vs-verenakoenig{ border-color:#004a46; color:#004a46; background:rgba(0,74,70,0.08); }
-.videothek-switch .chip.vs-verenakoenig.active{ background:#004a46; border-color:#004a46; color:#fff; }
+.videothek-switch .chip.vs-verenakoenig{ border-color:#123449; color:#123449; background:rgba(0,74,70,0.08); }
+.videothek-switch .chip.vs-verenakoenig.active{ background:#123449; border-color:#123449; color:#fff; }
 .videothek-switch .chip.vs-akramvignan{ border-color:#a67c3d; color:#a67c3d; background:rgba(166,124,61,0.1); }
 .videothek-switch .chip.vs-akramvignan.active{ background:#a67c3d; border-color:#a67c3d; color:#fff; }
 .videothek-switch .chip.vs-act{ border-color:#d68b73; color:#a85c42; background:rgba(214,139,115,0.14); }
@@ -247,9 +247,9 @@ main{ max-width:var(--content-max); margin:0 auto; padding:1.8rem 1.5rem 4rem; }
 .card.kernprozess-card{
   border:2px solid var(--primary); border-left:6px solid var(--primary);
   background:linear-gradient(120deg, #ffffff 0%, #eefbf9 100%);
-  box-shadow:0 8px 22px rgba(0,111,106,0.14);
+  box-shadow:0 8px 22px rgba(28,95,134,0.14);
 }
-.card.kernprozess-card:hover{ box-shadow:0 14px 30px rgba(0,111,106,0.2); }
+.card.kernprozess-card:hover{ box-shadow:0 14px 30px rgba(28,95,134,0.2); }
 .card.kernprozess-card.open{ border-left-color:var(--terracotta); border-color:var(--terracotta); }
 .kernprozess-badge{
   display:inline-block; font-family:'Montserrat', sans-serif; font-weight:700; font-size:0.66rem;
@@ -630,7 +630,7 @@ button.ghost{
 .nlp-meta-row-modal{ margin-top:0.7rem; }
 .nlp-meta-chip{
   display:inline-flex; align-items:center; gap:0.3rem; font-family:'Open Sans', sans-serif;
-  font-size:0.72rem; color:var(--primary); background:rgba(0,111,106,0.08);
+  font-size:0.72rem; color:var(--primary); background:rgba(28,95,134,0.08);
   border-radius:999px; padding:0.2rem 0.6rem 0.2rem 0.45rem;
 }
 .nlp-meta-chip svg{ width:0.85rem; height:0.85rem; flex-shrink:0; }
@@ -911,7 +911,7 @@ button.ghost{
 .wofuer-block h4{ color:var(--terracotta); }
 .wofuer-block p{ font-style:italic; }
 .einladung-block{
-  background:linear-gradient(135deg, var(--primary) 0%, #004a46 100%); color:#f0f2f5;
+  background:linear-gradient(135deg, var(--primary) 0%, #123449 100%); color:#f0f2f5;
   border-radius:8px; padding:1rem 1.2rem; margin-top:0.4rem;
 }
 .einladung-block p{ margin:0; font-family:'Lora', serif; font-size:0.95rem; line-height:1.6; }
@@ -1224,7 +1224,7 @@ button.ghost{
   background:var(--primary); color:#fff; border:none; border-radius:6px;
   padding:0.6rem 1.1rem; cursor:pointer; transition:background 0.15s ease;
 }
-.btn-primary:hover{ background:#004a46; }
+.btn-primary:hover{ background:#123449; }
 
 /* Videothek: Umschalter zwischen den drei Video-Sammlungen */
 .videothek-switch{ margin:0 0 1.3rem; }
@@ -1356,7 +1356,7 @@ button.ghost{
   background:linear-gradient(120deg, #fff 0%, #fdf8f1 100%); border:1px solid var(--accent);
 }
 .ub-bubble-user .ub-bubble-text{
-  background:linear-gradient(120deg, #eefaf9 0%, #e3f4f3 100%); border:1px solid rgba(0,111,106,0.25);
+  background:linear-gradient(120deg, #eefaf9 0%, #e3f4f3 100%); border:1px solid rgba(28,95,134,0.25);
 }
 .ub-typing{ display:inline-flex; gap:0.25rem; padding:0.9rem 1rem; }
 .ub-typing span{

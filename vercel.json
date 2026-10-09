@@ -1,5 +1,8 @@
 {
-  "buildCommand": "npm run build",
+  "installCommand": "echo Keine Installation noetig",
+  "buildCommand": "rm -rf dist && mkdir dist && cp -R deploy-geschuetzt/. dist/ && rm -rf dist/_backup-* dist/*.sql dist/.vercelignore dist/vercel.json",
   "outputDirectory": "dist",
-  "framework": "vite"
+  "framework": null,
+  "cleanUrls": true,
+  "headers": [ { "source": "/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Cache-Control", "value": "no-cache" } ] } ]
 }

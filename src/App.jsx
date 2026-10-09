@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import './App.css';
+import './hs.css';
+import './pq-hs.css';
 import Kartei from './components/Kartei.jsx';
 import SteuerpositionUeben from './components/SteuerpositionUeben.jsx';
 import UtilisationsBegleiter from './components/UtilisationsBegleiter.jsx';
@@ -14,155 +16,277 @@ import Wirkprinzipien from './components/Wirkprinzipien.jsx';
 import Ressourcen from './components/Ressourcen.jsx';
 import FokusKompass from './components/FokusKompass.jsx';
 import Videothek from './components/Videothek.jsx';
-import MUSTER_DATA from './data/muster.json';
+import { Heute, Tagesrunde, Lernspiele, Fortschritt, Evidenz } from './lernen/Lernen.jsx';
+import { MUSTER, alleFragen } from './lernen/inhalt.js';
+import { D, useLernstand, faelligeListe } from './lernen/speicher.js';
 import METHODEN_DATA from './data/methodenbox.json';
-import NLP_DATA from './data/nlp-glossar.json';
-import CHAKREN_DATA from './data/chakren-affirmationen.json';
-import LANGLOTZ_DATA from './data/langlotz-ssi.json';
-import { BILDER_KATEGORIEN, VIDEOS } from './data/ressourcen.js';
 import { searchGlobal } from './searchIndex.js';
-import heroImage from './assets/logo_mental.png';
+import logo from './assets/logo_mental.png';
 
-const TAB_ICONS = {
-  kartei: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="4" x2="8" y2="9"/></svg>,
-  pruefung: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>,
-  methodenbox: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 7h-3a2 2 0 0 1-2-2V2"/><path d="M9 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-7-7z"/></svg>,
-  innergame: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>,
-  fokus: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>,
-  ressourcen: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>,
-  fokuskompass: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>,
-  steuerposition: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1"/><circle cx="12" cy="12" r="2.3"/></svg>,
-  begleiter: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><circle cx="9" cy="10" r="0.8" fill="currentColor"/><circle cx="12" cy="10" r="0.8" fill="currentColor"/><circle cx="15" cy="10" r="0.8" fill="currentColor"/></svg>,
-  modelle: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>,
-  wirkprinzipien: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>,
-  nlp: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>,
-  chakren: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="20" r="1.6" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="20" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="6.5" cy="6.5" r="1.6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="17.5" r="1.6" fill="currentColor" stroke="none"/><circle cx="6.5" cy="17.5" r="1.6" fill="currentColor" stroke="none"/></svg>,
-  langlotz: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 4.5c3-1.2 6-1.2 8 0v15c-2-1.2-5-1.2-8 0z"/><path d="M20 4.5c-3-1.2-6-1.2-8 0v15c2-1.2 5-1.2 8 0z"/></svg>,
-  videothek: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="10 8 16 12 10 16 10 8"/><circle cx="12" cy="12" r="9"/></svg>
-};
+// ---------------------------------------------------------------
+// Aufbau strikt nach hypnosystemik.mentaltraining.at:
+// Kopf im Stahlblau-Verlauf mit Kennzahlen und zwei Hauptknöpfen,
+// Pillen-Navigation nach Lernweg gegliedert, schwebende Seitenleiste
+// (ab 1360 px dauerhaft), goldener Knopf für das Werkzeug in der Sitzung.
+// ---------------------------------------------------------------
+
+const TABS = [
+  ['heute', 'Heute', 'Ihr Lernweg in fünf Schritten.'],
+  ['runde', 'Tagesrunde', 'Abrufen in wachsenden Abständen.'],
+  ['spiele', 'Lernspiele', 'Unterscheiden, zuordnen, erklären.'],
+  ['kartei', 'Kartei der Muster', 'Ursprungsintent, Schutzfunktion und würdigende Umbenennung jedes Anteils.'],
+  ['steuerposition', 'Steuerposition üben', 'Die Haltung einüben, aus der heraus Sie steuern.'],
+  ['pruefung', 'Qualitäts-Check', 'Zehn Kriterien, mit freundlichem Blick auf die eigene Sitzung angewendet.'],
+  ['wirkprinzipien', 'Wirkprinzipien', 'Wie Erleben entsteht, nach Gunther Schmidt und Milton Erickson, wissenschaftlich eingeordnet.'],
+  ['methodenbox', 'Methodenbox', 'Interventionen, nach ihrem Zweck geordnet.'],
+  ['nlp', 'NLP-Techniken', 'Die wirksamsten Techniken, knapp erklärt.'],
+  ['langlotz', 'Ero Langlotz · SSI', 'Abgrenzung und die Verbindung zum wahren Selbst.'],
+  ['modelle', 'Weitere Modelle', 'EMDR, ACT, Schematherapie und Inner Game.'],
+  ['chakren', 'Chakren-Affirmationen', 'Sätze, die den Körper als Ressource ansprechen.'],
+  ['ressourcen', 'Ressourcen', 'Bilder und Videos, die hilfreiche Zustände wachrufen.'],
+  ['videothek', 'Videothek', 'Ausgewählte Vorträge und Reihen.'],
+  ['fokus', 'Mein Fokus', 'Ihre Vision, Ihr Muster, Ihre Startpunkte.'],
+  ['fokuskompass', 'Fokus-Kompass', 'Ein Thema klären und den nächsten Schritt finden.'],
+  ['fortschritt', 'Fortschritt', 'Was Sie sich zu eigen gemacht haben.'],
+  ['evidenz', 'Evidenz', 'Worauf der Lernaufbau beruht.'],
+  ['begleiter', 'Utilisations-Begleiter', 'Vom gezeigten Muster zum Ursprungsintent, Schritt für Schritt im Gespräch.']
+];
+const GRUPPEN = [
+  ['Täglich üben', ['heute', 'runde', 'spiele']],
+  ['In die Praxis', ['kartei', 'steuerposition', 'pruefung']],
+  ['Wissen erkunden', ['wirkprinzipien', 'methodenbox', 'nlp', 'langlotz', 'modelle', 'chakren']],
+  ['Material und eigener Raum', ['ressourcen', 'videothek', 'fokus', 'fokuskompass']],
+  ['Rückblick', ['fortschritt', 'evidenz']]
+];
+const NAME = Object.fromEntries(TABS.map(t => [t[0], t[1]]));
+const KURZ = Object.fromEntries(TABS.map(t => [t[0], t[2]]));
+const GRUPPE = Object.fromEntries(GRUPPEN.flatMap(g => g[1].map(id => [id, g[0]])));
+const REIHENFOLGE = GRUPPEN.flatMap(g => g[1]);
+const LERNTABS = ['heute', 'runde', 'spiele', 'fortschritt', 'evidenz'];
+
+function lies(k){ try { return localStorage.getItem(k); } catch { return null; } }
+function schreib(k, v){ try { localStorage.setItem(k, v); } catch { /* ohne Speicher */ } }
+const ausHash = () => { const h = (typeof location !== 'undefined' ? location.hash.replace(/^#\/?/, '') : '').split('/')[0]; return NAME[h] ? h : 'heute'; };
+
+function torAktion(a){
+  const k = document.getElementById('zt-knopf'); if (!k) return;
+  k.click();
+  setTimeout(() => { const b = document.querySelector('#zt-menue [data-a="' + a + '"]'); if (b) b.click(); }, 0);
+}
 
 function App(){
-  const [tab, setTab] = useState('kartei');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [searchFocused, setSearchFocused] = useState(false);
+  useLernstand();
+  const [tab, setTabRoh] = useState(ausHash);
+  const [param, setParam] = useState(null);
   const [jump, setJump] = useState(null);
+  const [slOffen, setSlOffen] = useState(false);
+  const [breit, setBreit] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1360px)').matches);
+  const [fest, setFest] = useState(() => { const v = lies('pq_sl'); return v === null ? true : v === '1'; });
+  const [istAdmin, setIstAdmin] = useState(false);
+  const [hatTor, setHatTor] = useState(false);
+  const [suche, setSuche] = useState(false);
+  const [q, setQ] = useState('');
+  const [tief, setTief] = useState(false);
+  const [besuch, setBesuch] = useState(0);
+  const wisch = useRef(null);
+  const navRef = useRef(null);
 
-  function goToResult(result){
-    setTab(result.tab);
-    setJump({
-      tab: result.tab,
-      openId: result.openId || null,
-      openNr: result.openNr || null,
-      openView: result.openView || null,
-      openThemaId: result.openThemaId || null,
-      nonce: Date.now()
-    });
-    setSearchQuery('');
-    setSearchFocused(false);
+  const geh = useCallback((id, p = null) => {
+    setParam(p); setSlOffen(false); setBesuch(n => n + 1);
+    if (id === 'kartei' && p) setJump({ tab: 'kartei', openId: p, nonce: Date.now() });
+    if (location.hash.replace(/^#\/?/, '') !== id) location.hash = '#' + id; else setTabRoh(id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  useEffect(() => {
+    const f = () => setTabRoh(ausHash());
+    window.addEventListener('hashchange', f);
+    return () => window.removeEventListener('hashchange', f);
+  }, []);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1360px)');
+    const f = () => setBreit(mq.matches);
+    mq.addEventListener('change', f); return () => mq.removeEventListener('change', f);
+  }, []);
+  const angeheftet = breit && fest;
+  useEffect(() => { document.body.classList.toggle('sl-fest', angeheftet); }, [angeheftet]);
+  useEffect(() => { document.body.classList.toggle('eingestiegen', tab !== 'heute'); }, [tab]);
+  useEffect(() => {
+    const f = () => { setTief(window.scrollY > 600); document.body.classList.toggle('gescrollt', window.scrollY > 320); };
+    window.addEventListener('scroll', f, { passive: true }); f();
+    return () => window.removeEventListener('scroll', f);
+  }, []);
+  useEffect(() => {
+    const pruefe = () => { setHatTor(!!window.ZUGANGSTOR); setIstAdmin(!!(window.ZUGANGSTOR && window.ZUGANGSTOR.istAdmin)); };
+    pruefe(); document.addEventListener('zugangstor:bereit', pruefe);
+    const t = setTimeout(pruefe, 1500);
+    return () => { document.removeEventListener('zugangstor:bereit', pruefe); clearTimeout(t); };
+  }, []);
+  useEffect(() => {
+    const f = e => { if (e.key === 'Escape') { setSlOffen(false); setSuche(false); } };
+    document.addEventListener('keydown', f); return () => document.removeEventListener('keydown', f);
+  }, []);
+  // aktive Pille in der waagrechten Leiste sichtbar halten
+  useEffect(() => {
+    const c = navRef.current; if (!c) return; const b = c.querySelector('button.active'); if (!b) return;
+    c.scrollLeft = b.offsetLeft - c.clientWidth / 2 + b.offsetWidth / 2;
+  }, [tab]);
+
+  // Wischen am Handy und Tablet: nach links zum nächsten Bereich, nach rechts zum vorigen.
+  function wischStart(e){
+    const z = e.target;
+    if (z.closest('input, textarea, select, .chip-grid, .wf-nowisch, [data-nowisch], .paare, .zeitliste')) { wisch.current = null; return; }
+    let el = z;
+    while (el && el !== e.currentTarget) { if (el.scrollWidth > el.clientWidth + 4 && getComputedStyle(el).overflowX !== 'visible') { wisch.current = null; return; } el = el.parentElement; }
+    const t = e.touches[0]; wisch.current = { x: t.clientX, y: t.clientY, zeit: Date.now() };
+  }
+  function wischEnde(e){
+    const w = wisch.current; wisch.current = null; if (!w) return;
+    const t = e.changedTouches[0]; const dx = t.clientX - w.x; const dy = t.clientY - w.y;
+    if (Math.abs(dx) < 90 || Math.abs(dy) > 45 || Date.now() - w.zeit > 700) return;
+    const i = REIHENFOLGE.indexOf(tab); if (i < 0) return;
+    const n = dx < 0 ? Math.min(REIHENFOLGE.length - 1, i + 1) : Math.max(0, i - 1);
+    if (n !== i) geh(REIHENFOLGE[n]);
   }
 
-  const searchResults = searchGlobal(searchQuery);
+  function goToResult(r){
+    setJump({ tab: r.tab, openId: r.openId || null, openNr: r.openNr || null, openView: r.openView || null, openThemaId: r.openThemaId || null, nonce: Date.now() });
+    setSuche(false); setQ(''); geh(r.tab);
+  }
+
+  const zumStart = () => { if (tab !== 'heute') geh('heute'); else window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const slKnopf = () => {
+    if (breit) { const neu = !fest; schreib('pq_sl', neu ? '1' : '0'); setFest(neu); setSlOffen(false); }
+    else setSlOffen(o => !o);
+  };
+
   const jumpForTab = jump && jump.tab === tab ? jump : null;
   const tabKey = jumpForTab ? tab + '-jump-' + jumpForTab.nonce : tab;
+  const treffer = q ? searchGlobal(q) : [];
+  const verst = MUSTER.filter(m => (D.karten['mu:' + m.id] || {}).verstanden).length;
+  const faellig = faelligeListe().filter(f => D.srs[f.key]).length;
+  const i = REIHENFOLGE.indexOf(tab);
+  const vorher = i > 0 ? REIHENFOLGE[i - 1] : null, nachher = i >= 0 && i < REIHENFOLGE.length - 1 ? REIHENFOLGE[i + 1] : null;
+  const leisteSichtbar = slOffen || angeheftet;
 
   return (
     <>
-      <header>
-        <img src={heroImage} alt="Zur Startseite" className="header-hero" onClick={() => setTab('kartei')} />
-        <h1 className="header-title-link" onClick={() => setTab('kartei')} role="button" tabIndex={0} onKeyDown={e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setTab('kartei'); } }}>Prozessqualität</h1>
-        <p className="sub">Vorbereitung während der Sitzung · Selbstsupervision danach · Mein Fokus</p>
-        <div className="drawer-label">Persönliches Nachschlage- und Prüfwerkzeug für den hypnosystemischen Utilisations-Prozess. Ausschließlich zum eigenen Gebrauch.</div>
-
-        <div className="global-search-wrap">
-          <div className="search-box global-search-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
-            <input
-              type="text"
-              placeholder="Alles durchsuchen, Muster, Methode, Reframing, Phase …"
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              onFocus={() => setSearchFocused(true)}
-              onBlur={() => setTimeout(() => setSearchFocused(false), 150)}
-              onKeyDown={e => { if(e.key === 'Escape'){ setSearchQuery(''); setSearchFocused(false); } }}
-            />
-            {searchQuery && <span className="count">{searchResults.length}</span>}
-          </div>
-          {searchFocused && searchQuery && (
-            <div className="global-search-results">
-              {searchResults.length === 0 ? (
-                <div className="global-search-empty">Keine Treffer. Anderen Begriff versuchen.</div>
-              ) : (
-                searchResults.map(r => (
-                  <button key={r.key} className="global-search-result" onMouseDown={() => goToResult(r)}>
-                    <span className="global-search-result-titel">{r.titel}</span>
-                    <span className="global-search-result-kontext">{r.kontext}</span>
-                    <span className="global-search-result-snippet">{r.snippet}</span>
-                  </button>
-                ))
-              )}
-            </div>
-          )}
+      <header className="hero klickbar" title="Zur Startseite" onClick={e => { if (e.target.closest('button, a, input')) return; zumStart(); }}>
+        <div className="kopfaktion">
+          {istAdmin ? <button type="button" onClick={() => window.ZUGANGSTOR.zugaenge()}>+ Zugänge</button> : null}
+          {hatTor ? <><button type="button" onClick={() => torAktion('pw')}>Passwort ändern</button><button type="button" onClick={() => torAktion('ab')}>Abmelden</button></> : null}
         </div>
-
-        <div className="tab-bar">
-          <button className={'tab-btn tab-btn-terracotta' + (tab === 'begleiter' ? ' active' : '')} onClick={() => setTab('begleiter')}>{TAB_ICONS.begleiter}Utilisations-Begleiter</button>
-          <button className={'tab-btn tab-btn-prominent' + (tab === 'steuerposition' ? ' active' : '')} onClick={() => setTab('steuerposition')}>{TAB_ICONS.steuerposition}Steuerposition üben</button>
-          <button className={'tab-btn' + (tab === 'kartei' ? ' active' : '')} onClick={() => setTab('kartei')}>{TAB_ICONS.kartei}Kartei <span className="tab-count">{MUSTER_DATA.muster.length}</span></button>
-          <button className={'tab-btn' + (tab === 'wirkprinzipien' ? ' active' : '')} onClick={() => setTab('wirkprinzipien')}>{TAB_ICONS.wirkprinzipien}Wirkprinzipien</button>
-          <button className={'tab-btn' + (tab === 'methodenbox' ? ' active' : '')} onClick={() => setTab('methodenbox')}>{TAB_ICONS.methodenbox}Methodenbox <span className="tab-count">{METHODEN_DATA.elemente.length}</span></button>
-          <button className={'tab-btn' + (tab === 'nlp' ? ' active' : '')} onClick={() => setTab('nlp')}>{TAB_ICONS.nlp}Die besten NLP-Techniken <span className="tab-count">{NLP_DATA.elemente.length}</span></button>
-          <button className={'tab-btn' + (tab === 'chakren' ? ' active' : '')} onClick={() => setTab('chakren')}>{TAB_ICONS.chakren}Chakren-Affirmationen <span className="tab-count">{CHAKREN_DATA.chakren.length}</span></button>
-          <button className={'tab-btn' + (tab === 'langlotz' ? ' active' : '')} onClick={() => setTab('langlotz')}>{TAB_ICONS.langlotz}Ero Langlotz · SSI <span className="tab-count">{LANGLOTZ_DATA.elemente.length}</span></button>
-          <div className="tab-bar-break" aria-hidden="true"></div>
-          <button className={'tab-btn' + (tab === 'modelle' ? ' active' : '')} onClick={() => setTab('modelle')}>{TAB_ICONS.modelle}Weitere Modelle</button>
-          <button className={'tab-btn' + (tab === 'pruefung' ? ' active' : '')} onClick={() => setTab('pruefung')}>{TAB_ICONS.pruefung}Qualitäts-Check</button>
-          <button className={'tab-btn' + (tab === 'ressourcen' ? ' active' : '')} onClick={() => setTab('ressourcen')}>{TAB_ICONS.ressourcen}Ressourcen <span className="tab-count">{BILDER_KATEGORIEN.reduce((a, k) => a + k.bilder.length, 0) + VIDEOS.length}</span></button>
-          <button className={'tab-btn' + (tab === 'videothek' ? ' active' : '')} onClick={() => setTab('videothek')}>{TAB_ICONS.videothek}Videothek</button>
-          <button className={'tab-btn' + (tab === 'fokus' ? ' active' : '')} onClick={() => setTab('fokus')}>{TAB_ICONS.fokus}Mein Fokus</button>
-          <button className={'tab-btn' + (tab === 'fokuskompass' ? ' active' : '')} onClick={() => setTab('fokuskompass')}>{TAB_ICONS.fokuskompass}Fokus-Kompass</button>
+        <div className="wrap">
+          <span className="privathinweis">Privater Lern- und Arbeitsraum · nur für Sie</span>
+          <div className="herokopf"><img className="logo" src={logo} alt="Mental Training" /><h1>Prozessqualität</h1></div>
+          <p className="claim">Ihr Lern- und Arbeitsraum für hypnosystemisch saubere Prozessführung. Hier lernen Sie, jedes Muster als besten bisher verfügbaren Lösungsversuch zu würdigen, seinen positiven Ursprungsintent zu erkennen und den Anteil nach seiner Fähigkeit neu zu benennen.</p>
+          <p className="claim pq-claim2">Sie üben die Steuerposition, aus der heraus Sie Sitzungen ruhig und klar führen. Während des Gesprächs begleitet Sie der Utilisations-Begleiter Schritt für Schritt, danach prüfen Sie Ihre Sitzung mit freundlichem Blick anhand von zehn Kriterien. Ein täglicher Lernweg von etwa fünfzehn Minuten verankert das Wissen dauerhaft: abrufen, in wachsenden Abständen wiederholen, selbst formulieren und in die eigene Praxis übertragen.</p>
+          <div className="hero-zeile">
+            <div className="kennz">
+              <button type="button" title="Alle Muster in der Kartei" onClick={() => geh('kartei')}><b>{MUSTER.length}</b><span>Muster</span></button>
+              <button type="button" title="Die Methodenbox" onClick={() => geh('methodenbox')}><b>{METHODEN_DATA.elemente.length}</b><span>Methoden</span></button>
+              <button type="button" title="Der Qualitäts-Check" onClick={() => geh('pruefung')}><b>10</b><span>Kriterien</span></button>
+              <button type="button" title="Zur Tagesrunde" onClick={() => geh('runde')}><b>{alleFragen().length}</b><span>Abruffragen</span></button>
+              <button type="button" title="Ihr Fortschritt" onClick={() => geh('fortschritt')}><b>{verst}</b><span>Verstanden</span></button>
+            </div>
+            <div className="hero-knoepfe">
+              <button className={'bu-hero' + (tab === 'kartei' ? ' an' : '')} type="button" onClick={() => geh('kartei')}><span className="bu-sym">◎</span><span><b>Kartei der Muster</b><small>{MUSTER.length} Anteile, würdigend benannt</small></span></button>
+              <button className={'sb-hero' + (tab === 'begleiter' ? ' an' : '')} type="button" onClick={() => geh('begleiter')}><span className="sb-sym">◈</span><span><b>Utilisations-Begleiter</b><small>Schritt für Schritt im Gespräch</small></span></button>
+            </div>
+          </div>
         </div>
       </header>
 
-      {tab === 'begleiter' && <UtilisationsBegleiter />}
-      {tab === 'steuerposition' && <SteuerpositionUeben />}
-      {tab === 'kartei' && (
-        <Kartei
-          key={tabKey}
-          initialOpenId={jumpForTab ? jumpForTab.openId : undefined}
-          initialAnsicht={jumpForTab ? jumpForTab.openView : undefined}
-        />
-      )}
-      {tab === 'wirkprinzipien' && (
-        <Wirkprinzipien
-          key={tabKey}
-          initialThemaId={jumpForTab ? jumpForTab.openThemaId : undefined}
-          initialOpenId={jumpForTab ? jumpForTab.openId : undefined}
-          initialOpenNr={jumpForTab ? jumpForTab.openNr : undefined}
-        />
-      )}
-      {tab === 'pruefung' && <QualitaetsCheck />}
-      {tab === 'methodenbox' && <Methodenbox key={tabKey} initialOpenId={jumpForTab ? jumpForTab.openId : undefined} />}
-      {tab === 'nlp' && <NLPGlossar key={tabKey} initialOpenId={jumpForTab ? jumpForTab.openId : undefined} />}
-      {tab === 'chakren' && <ChakrenAffirmationen />}
-      {tab === 'langlotz' && <LanglotzSSI key={tabKey} initialOpenId={jumpForTab ? jumpForTab.openId : undefined} />}
-      {tab === 'modelle' && (
-        <Modelle
-          key={tabKey}
-          initialThemaId={jumpForTab ? jumpForTab.openThemaId : undefined}
-          initialOpenId={jumpForTab ? jumpForTab.openId : undefined}
-          initialOpenNr={jumpForTab ? jumpForTab.openNr : undefined}
-        />
-      )}
-      {tab === 'ressourcen' && <Ressourcen />}
-      {tab === 'videothek' && (
-        <Videothek key={tabKey} initialSammlungId={jumpForTab ? jumpForTab.openId : undefined} />
-      )}
-      {tab === 'fokus' && <MeinFokus />}
-      {tab === 'fokuskompass' && <FokusKompass />}
+      <nav className="haupt" aria-label="Bereiche">
+        <div className="inner" ref={navRef}>
+          <button className="nav-home" type="button" aria-label="Zur Startseite" onClick={zumStart}><img src={logo} alt="" /></button>
+          {GRUPPEN.map((g, gi) => [
+            gi ? <span key={'t' + gi} className="nav-trenn" aria-hidden="true" /> : null,
+            ...g[1].map(id => (
+              <button key={id} type="button" data-tab={id} title={g[0]} className={tab === id ? 'active' : ''} onClick={() => geh(id)}>
+                {NAME[id]}{id === 'runde' && faellig ? <span className="zahl">{faellig}</span> : null}
+              </button>
+            ))
+          ])}
+          <span className="nav-trenn" aria-hidden="true" />
+          <button type="button" className={'pq-suchknopf' + (suche ? ' active' : '')} onClick={() => setSuche(s => !s)} aria-expanded={suche}>⌕ Suchen</button>
+        </div>
+      </nav>
 
-      <footer>Utilisations-Kanon · Steuerposition-Methodik · für den eigenen Gebrauch</footer>
+      <main className="hs-main" onTouchStart={wischStart} onTouchEnd={wischEnde}>
+        <div className="wrap ansicht" key={tab}>
+          {suche ? (
+            <div className="pq-suche">
+              <input type="search" autoFocus placeholder="Alles durchsuchen: Muster, Methode, Reframing, Phase …" value={q} onChange={e => setQ(e.target.value)} aria-label="Alles durchsuchen" />
+              {q ? (
+                <div className="pq-treffer">
+                  {treffer.length === 0 ? <p className="hinweis">Keine Treffer. Vielleicht passt ein verwandter Begriff.</p> :
+                    treffer.map(r => (
+                      <button key={r.key} type="button" className="liste-karte" onClick={() => goToResult(r)}>
+                        <div className="t"><b>{r.titel}</b><small>{r.kontext}</small><span className="pq-snippet">{r.snippet}</span></div>
+                      </button>
+                    ))}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+
+          {!LERNTABS.includes(tab) ? (
+            <div className="pq-kopf">
+              <span className="ueberzeile">{tab === 'begleiter' ? 'Während der Sitzung' : GRUPPE[tab]}</span>
+              <h2 className="abschnitt">{NAME[tab]}</h2>
+              <p className="lead">{KURZ[tab]}</p>
+            </div>
+          ) : null}
+
+          {tab === 'heute' && <Heute onWahl={geh} />}
+          {tab === 'runde' && <Tagesrunde onWahl={geh} />}
+          {tab === 'spiele' && <Lernspiele start={param} key={'sp' + (param || '') + besuch} />}
+          {tab === 'fortschritt' && <Fortschritt onWahl={geh} />}
+          {tab === 'evidenz' && <Evidenz />}
+          {tab === 'begleiter' && <div className="pq-baustein"><UtilisationsBegleiter /></div>}
+          {tab === 'steuerposition' && <div className="pq-baustein"><SteuerpositionUeben /></div>}
+          {tab === 'kartei' && <div className="pq-baustein"><Kartei key={tabKey} initialOpenId={jumpForTab ? jumpForTab.openId : undefined} initialAnsicht={jumpForTab ? jumpForTab.openView : undefined} /></div>}
+          {tab === 'wirkprinzipien' && <div className="pq-baustein"><Wirkprinzipien key={tabKey} initialThemaId={jumpForTab ? jumpForTab.openThemaId : undefined} initialOpenId={jumpForTab ? jumpForTab.openId : undefined} initialOpenNr={jumpForTab ? jumpForTab.openNr : undefined} /></div>}
+          {tab === 'pruefung' && <div className="pq-baustein"><QualitaetsCheck /></div>}
+          {tab === 'methodenbox' && <div className="pq-baustein"><Methodenbox key={tabKey} initialOpenId={jumpForTab ? jumpForTab.openId : undefined} /></div>}
+          {tab === 'nlp' && <div className="pq-baustein"><NLPGlossar key={tabKey} initialOpenId={jumpForTab ? jumpForTab.openId : undefined} /></div>}
+          {tab === 'chakren' && <div className="pq-baustein"><ChakrenAffirmationen /></div>}
+          {tab === 'langlotz' && <div className="pq-baustein"><LanglotzSSI key={tabKey} initialOpenId={jumpForTab ? jumpForTab.openId : undefined} /></div>}
+          {tab === 'modelle' && <div className="pq-baustein"><Modelle key={tabKey} initialThemaId={jumpForTab ? jumpForTab.openThemaId : undefined} initialOpenId={jumpForTab ? jumpForTab.openId : undefined} initialOpenNr={jumpForTab ? jumpForTab.openNr : undefined} /></div>}
+          {tab === 'ressourcen' && <div className="pq-baustein"><Ressourcen /></div>}
+          {tab === 'videothek' && <div className="pq-baustein"><Videothek key={tabKey} initialSammlungId={jumpForTab ? jumpForTab.openId : undefined} /></div>}
+          {tab === 'fokus' && <div className="pq-baustein"><MeinFokus /></div>}
+          {tab === 'fokuskompass' && <div className="pq-baustein"><FokusKompass /></div>}
+
+          {tab !== 'heute' ? (
+            <nav className="blaettern" aria-label="Bereiche blättern">
+              {vorher ? <button type="button" className="btn btn-leise" onClick={() => geh(vorher)}>← {NAME[vorher]}</button> : <span />}
+              <button type="button" className="btn btn-leise" onClick={zumStart}>Zur Startansicht</button>
+              {nachher ? <button type="button" className="btn btn-leise" onClick={() => geh(nachher)}>{NAME[nachher]} →</button> : <span />}
+            </nav>
+          ) : null}
+        </div>
+      </main>
+
+      <footer>Utilisations-Kanon · Steuerposition-Methodik · Lernaufbau nach gesicherten Befunden der Lern- und Gedächtnisforschung.<br /><a href="https://www.mentaltraining.at" target="_blank" rel="noopener noreferrer">www.mentaltraining.at</a></footer>
+
+      <button className={'sl-knopf' + (leisteSichtbar ? ' offen' : '')} type="button" aria-label="Inhalte öffnen" aria-expanded={leisteSichtbar} onClick={slKnopf}><i><span /><span /><span /></i><em>Inhalte</em></button>
+      <button className={'sb-schwebe' + (tab === 'begleiter' ? ' an' : '')} type="button" aria-label="Utilisations-Begleiter öffnen" onClick={() => geh('begleiter')}><span className="sb-sym">◈</span><em>Begleiter</em></button>
+      {slOffen && !angeheftet ? <div className="sl-schleier" onClick={() => setSlOffen(false)} /> : null}
+      <aside className={'seitenleiste' + (leisteSichtbar ? ' offen' : '')} aria-label="Inhalte">
+        <div className="sl-kopf">
+          <a className="sl-start" href="#heute" title="Zur Startansicht" onClick={e => { e.preventDefault(); zumStart(); setSlOffen(false); }}><img src={logo} alt="" /><b>Prozessqualität</b></a>
+          <button type="button" aria-label="Schließen" onClick={() => { if (breit) { schreib('pq_sl', '0'); setFest(false); } setSlOffen(false); }}>×</button>
+        </div>
+        <a className={'sl-sb' + (tab === 'begleiter' ? ' an' : '')} href="#begleiter" onClick={e => { e.preventDefault(); geh('begleiter'); }}><span className="sb-sym">◈</span><span><b>Utilisations-Begleiter</b><small>Schritt für Schritt im Gespräch</small></span></a>
+        {GRUPPEN.map(g => [
+          <div key={'g' + g[0]} className="sl-gruppe">{g[0]}</div>,
+          ...g[1].map(id => <a key={id} className={'sl-link' + (tab === id ? ' an' : '')} href={'#' + id} onClick={e => { e.preventDefault(); geh(id); }}>{NAME[id]}{id === 'runde' && faellig ? <span className="sl-zahl">{faellig}</span> : null}</a>)
+        ])}
+        {istAdmin ? [<div key="ga" className="sl-gruppe">Verwaltung</div>, <a key="zg" className="sl-link" href="#zugaenge" onClick={e => { e.preventDefault(); window.ZUGANGSTOR.zugaenge(); }}>+ Zugänge freigeben</a>] : null}
+      </aside>
+      {tief ? <button className="nach-oben" type="button" aria-label="Nach oben" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>↑</button> : null}
     </>
   );
 }
