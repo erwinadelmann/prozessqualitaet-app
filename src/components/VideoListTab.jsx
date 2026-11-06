@@ -1,4 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { videoReihe, tastenSteuerung, BEDIENHINWEIS } from '../lib/videoReihe';
+import '../lib/videoReihe.css';
 
 // Wiederverwendbare Video-Liste, zwei Betriebsarten je nach Prop "synced":
 //
@@ -17,6 +19,10 @@ import { useState, useEffect } from 'react';
 // Pfeiltasten links/rechts oder Klick auf den Rand zu jedem anderen Video derselben Liste
 // geblättert werden (mit Umlauf vom letzten zum ersten Video), Escape oder Klick auf den
 // abgedunkelten Hintergrund schließt sie wieder.
+//
+// Seit 06.11.2026 (Regel „Videos in allen Apps“): „Alle der Reihe nach abspielen“ startet beim
+// ersten Video, danach laufen alle ohne Unterbrechung bis zum letzten (src/lib/videoReihe.js).
+// Leertaste = Pause/Weiter; am Handy und iPad über dem Video wischen und antippen.
 
 function parseYouTubeId(url){
   if(!url) return null;
@@ -38,58 +44,68 @@ function ladeVideos(storageKey, seed){
 }
 
 function VideoLightbox({ videos, index, onClose, onNavigate }){
+  const rahmen = useRef(null);
+  const reihe = useRef(null);
+  const ids = videos.map(v => parseYouTubeId(v.url)).filter(Boolean);
+  const abspielbar = videos.map((v, i) => ({ i, id: parseYouTubeId(v.url) })).filter(x => x.id);
+  const stelle = Math.max(0, abspielbar.findIndex(x => x.i === index));
+  const [fertig, setFertig] = useState(false);
+
+  // Player einmal aufbauen. Am Ende eines Videos startet die Reihe selbst das nächste
+  // und meldet die neue Stelle nach oben (onNavigate), bis zum letzten Video.
   useEffect(() => {
-    const onKey = e => {
-      if(e.key === 'Escape') onClose();
-      if(e.key === 'ArrowRight') onNavigate((index + 1) % videos.length);
-      if(e.key === 'ArrowLeft') onNavigate((index - 1 + videos.length) % videos.length);
-    };
+    if(!rahmen.current || !ids.length) return;
+    const r = videoReihe(rahmen.current, {
+      ids, start: stelle, umlauf: true,
+      onIndex: k => { setFertig(false); onNavigate(abspielbar[k].i); },
+      onFertig: () => setFertig(true),
+    });
+    reihe.current = r;
+    const loese = tastenSteuerung(r);
+    return () => { loese(); r.zerstoeren(); reihe.current = null; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Wechsel von außen (Pfeil-Buttons, Rand-Klick): Reihe auf die neue Stelle setzen.
+  useEffect(() => {
+    const r = reihe.current;
+    if(r && r.index !== stelle) r.spiele(stelle);
+  }, [stelle]);
+
+  useEffect(() => {
+    const onKey = e => { if(e.key === 'Escape') onClose(); };
     document.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
     };
-  }, [onClose, onNavigate, index, videos.length]);
+  }, [onClose]);
 
   const v = videos[index];
   if(!v) return null;
-  const videoId = parseYouTubeId(v.url);
+  const nav = d => reihe.current ? (d > 0 ? reihe.current.weiter() : reihe.current.zurueck())
+    : onNavigate((index + d + videos.length) % videos.length);
 
   return (
-    <div className="card-modal-backdrop lightbox-backdrop" onClick={onClose}>
+    <div className="card-modal-backdrop lightbox-backdrop" onClick={onClose} onTouchStart={e => e.stopPropagation()} onTouchEnd={e => e.stopPropagation()}>
       <div className="lightbox-inner vlt-lightbox-inner" onClick={e => e.stopPropagation()}>
         <button className="card-modal-close lightbox-close" onClick={onClose} aria-label="Schließen">×</button>
         {videos.length > 1 && (
           <>
-            <button
-              className="lightbox-nav lightbox-nav-prev"
-              onClick={() => onNavigate((index - 1 + videos.length) % videos.length)}
-              aria-label="Vorheriges Video"
-            >‹</button>
-            <button
-              className="lightbox-nav lightbox-nav-next"
-              onClick={() => onNavigate((index + 1) % videos.length)}
-              aria-label="Nächstes Video"
-            >›</button>
+            <button className="lightbox-nav lightbox-nav-prev" onClick={() => nav(-1)} aria-label="Vorheriges Video">‹</button>
+            <button className="lightbox-nav lightbox-nav-next" onClick={() => nav(1)} aria-label="Nächstes Video">›</button>
           </>
         )}
-        <div className="lightbox-video-frame">
-          {videoId ? (
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`}
-              title={v.title || v.url}
-              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          ) : (
-            <div className="vlt-broken">Link nicht erkannt: {v.url}</div>
-          )}
+        <div className="lightbox-video-frame" ref={rahmen}>
+          {!ids.length && <div className="vlt-broken">Link nicht erkannt: {v.url}</div>}
         </div>
         <p className="lightbox-caption">
           {v.title || 'Ohne Titel'}
           {videos.length > 1 && <span className="lightbox-zaehler"> · {index + 1} / {videos.length}</span>}
+          {fertig && <span className="lightbox-zaehler"> · Alle Videos dieser Liste sind durchgelaufen.</span>}
         </p>
+        {videos.length > 1 && <p className="lightbox-caption vr-hinweis">{BEDIENHINWEIS}</p>}
       </div>
     </div>
   );
@@ -174,6 +190,14 @@ export default function VideoListTab({ storageKey, seed, synced, eyebrow, titel,
           </div>
           {fehler && <p className="vlt-fehler">{fehler}</p>}
         </>
+      )}
+
+      {videos.some(v => parseYouTubeId(v.url)) && videos.length > 1 && (
+        <div className="vr-start">
+          <button className="btn-primary" onClick={() => setVollbildIndex(videos.findIndex(v => parseYouTubeId(v.url)))}>
+            ▶ Alle der Reihe nach abspielen
+          </button>
+        </div>
       )}
 
       {videos.length === 0 ? (
