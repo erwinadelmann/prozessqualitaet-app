@@ -1,0 +1,16 @@
+/* Kompakter Kopf: Kartei und Begleiter neben der Überschrift, Erklärtext aufklappbar (04.12.2026) */
+.herokopf-zeile{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin:0 0 10px;padding-right:0;}
+.herokopf-zeile .herokopf{margin:0;}
+.herokopf-zeile .hero-knoepfe{margin-left:auto;}
+.hero-erkl-knopf{display:inline-flex;align-items:center;gap:8px;margin:4px 0 16px;padding:7px 14px;border-radius:20px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;cursor:pointer;
+  font:600 .78rem 'Montserrat',sans-serif;letter-spacing:.02em;}
+.hero-erkl-knopf:hover{background:rgba(255,255,255,.22);}
+.hero-erkl-pfeil{display:inline-block;transition:transform .2s;}
+.hero-erkl-knopf[aria-expanded="true"] .hero-erkl-pfeil{transform:rotate(90deg);}
+.hero-erklaerung{margin:0 0 6px;}
+.hero-erklaerung[hidden]{display:none;}
+.hero-erklaerung .pq-claim2{margin-top:-10px;}
+@media(max-width:900px){.herokopf-zeile .hero-knoepfe{margin-left:0;}}
+@media(max-width:600px){.herokopf-zeile .hero-knoepfe{width:100%;}}
+@media(prefers-reduced-motion:reduce){.hero-erkl-pfeil{transition:none;}}

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import './App.css';
 import './hs.css';
 import './pq-hs.css';
+import './hero-kompakt.css';
 import Kartei from './components/Kartei.jsx';
 import SteuerpositionUeben from './components/SteuerpositionUeben.jsx';
 import UtilisationsBegleiter from './components/UtilisationsBegleiter.jsx';
@@ -80,6 +81,7 @@ function App(){
   const [param, setParam] = useState(null);
   const [jump, setJump] = useState(null);
   const [slOffen, setSlOffen] = useState(false);
+  const [erklOffen, setErklOffen] = useState(() => lies('pq_hero_erkl') === '1');
   const [breit, setBreit] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1360px)').matches);
   const [fest, setFest] = useState(() => { const v = lies('pq_sl'); return v === null ? true : v === '1'; });
   const [istAdmin, setIstAdmin] = useState(false);
@@ -178,9 +180,20 @@ function App(){
         </div>
         <div className="wrap">
           <span className="privathinweis">Privater Lern- und Arbeitsraum · nur für Sie</span>
-          <div className="herokopf"><img className="logo" src={logo} alt="Mental Training" /><h1>Prozessqualität</h1></div>
+          <div className="herokopf-zeile">
+            <div className="herokopf"><img className="logo" src={logo} alt="Mental Training" /><h1>Prozessqualität</h1></div>
+            <div className="hero-knoepfe">
+              <button className={'bu-hero' + (tab === 'kartei' ? ' an' : '')} type="button" onClick={() => geh('kartei')}><span className="bu-sym">◎</span><span><b>Kartei der Muster</b><small>{MUSTER.length} Anteile, würdigend benannt</small></span></button>
+              <button className={'sb-hero' + (tab === 'begleiter' ? ' an' : '')} type="button" onClick={() => geh('begleiter')}><span className="sb-sym">◈</span><span><b>Utilisations-Begleiter</b><small>Schritt für Schritt im Gespräch</small></span></button>
+            </div>
+          </div>
+          <button type="button" className="hero-erkl-knopf" aria-expanded={erklOffen} aria-controls="hero-erklaerung" onClick={() => setErklOffen(o => { schreib('pq_hero_erkl', o ? '0' : '1'); return !o; })}>
+            <span className="hero-erkl-pfeil" aria-hidden="true">▸</span> Worum es hier geht
+          </button>
+          <div id="hero-erklaerung" className="hero-erklaerung" hidden={!erklOffen}>
           <p className="claim">Ihr Lern- und Arbeitsraum für hypnosystemisch saubere Prozessführung. Hier lernen Sie, jedes Muster als besten bisher verfügbaren Lösungsversuch zu würdigen, seinen positiven Ursprungsintent zu erkennen und den Anteil nach seiner Fähigkeit neu zu benennen.</p>
           <p className="claim pq-claim2">Sie üben die Steuerposition, aus der heraus Sie Sitzungen ruhig und klar führen. Während des Gesprächs begleitet Sie der Utilisations-Begleiter Schritt für Schritt, danach prüfen Sie Ihre Sitzung mit freundlichem Blick anhand von zehn Kriterien. Ein täglicher Lernweg von etwa fünfzehn Minuten verankert das Wissen dauerhaft: abrufen, in wachsenden Abständen wiederholen, selbst formulieren und in die eigene Praxis übertragen.</p>
+          </div>
           <div className="hero-zeile">
             <div className="kennz">
               <button type="button" title="Alle Muster in der Kartei" onClick={() => geh('kartei')}><b>{MUSTER.length}</b><span>Muster</span></button>
@@ -188,10 +201,6 @@ function App(){
               <button type="button" title="Der Qualitäts-Check" onClick={() => geh('pruefung')}><b>10</b><span>Kriterien</span></button>
               <button type="button" title="Zur Tagesrunde" onClick={() => geh('runde')}><b>{alleFragen().length}</b><span>Abruffragen</span></button>
               <button type="button" title="Ihr Fortschritt" onClick={() => geh('fortschritt')}><b>{verst}</b><span>Verstanden</span></button>
-            </div>
-            <div className="hero-knoepfe">
-              <button className={'bu-hero' + (tab === 'kartei' ? ' an' : '')} type="button" onClick={() => geh('kartei')}><span className="bu-sym">◎</span><span><b>Kartei der Muster</b><small>{MUSTER.length} Anteile, würdigend benannt</small></span></button>
-              <button className={'sb-hero' + (tab === 'begleiter' ? ' an' : '')} type="button" onClick={() => geh('begleiter')}><span className="sb-sym">◈</span><span><b>Utilisations-Begleiter</b><small>Schritt für Schritt im Gespräch</small></span></button>
             </div>
           </div>
         </div>
