@@ -3,6 +3,7 @@ import './App.css';
 import './hs.css';
 import './pq-hs.css';
 import './hero-kompakt.css';
+import './standard.css';
 import Kartei from './components/Kartei.jsx';
 import SteuerpositionUeben from './components/SteuerpositionUeben.jsx';
 import UtilisationsBegleiter from './components/UtilisationsBegleiter.jsx';

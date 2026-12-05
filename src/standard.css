@@ -1,0 +1,79 @@
+/* App-Standard (Referenz ANKER, 05.12.2026): zuletzt geladen.
+   Wiederholt nur Regeln, deren Textfarbe den Kontrast WCAG AA verfehlt, mit gleichem Selektor
+   und dunklerem Ton. Flächen, Linien und Deko bleiben in den Markenfarben. */
+
+/* ---------- Mobil-Stabilität ---------- */
+/* iOS zoomt in Eingabefelder unter 16 px hinein, danach bleibt die Ansicht verschoben */
+@media (pointer: coarse) {
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),
+  textarea, select { font-size: max(16px, 1em) !important; }
+}
+html, body { text-size-adjust: 100%; }
+body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+
+/* ---------- Fokus ---------- */
+/* Gold #c9a227 erreicht auf hellem Grund nur 2,4:1 (verlangt 3:1): dort ein dunkler Ring,
+   Gold nur auf den dunklen Flächen (Kopf der Startseite). */
+:focus-visible { outline: 3px solid #1f4d69; outline-offset: 3px; }
+header.hero :focus-visible { outline-color: #e7c46a; }
+
+/* ---------- Reduzierte Bewegung ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Kontrast WCAG AA ---------- */
+/* Accent-Gold #d1b28a als Text (1,8–2:1) → #8a6536 (4,6:1 auf Weiß und auf #edf1f5) */
+.sl-gruppe, .ueberzeile, .schrittnr, .spielsymbol { color: #8a6536; }
+
+/* Hellblau #79c2e6 als Text auf hellem Grund (1,7–1,9:1) → #1d729c */
+.video-thema, .nlp-hero-kicker, .up-hero .eyebrow { color: #1d729c; }
+/* Hellblau auf Primärblau (2,9:1) → helleres Blau (4,7:1) */
+.kategorie-titel { color: #d6eef9; }
+
+/* Sage #a0b4bd als Text (2,1:1) → #5b7683 */
+.criterion-nr { color: #5b7683; }
+/* Sage als Fläche mit weißer Schrift (2,1:1): Fläche bleibt, Schrift dunkel wie bei Gold-Flächen */
+.kat-haltung,
+.muster-kategorie-titel.kk-emotion,
+.muster-name .kat-badge.kk-emotion,
+.muster-name .kat-badge.st-domain-3,
+.chip.kat-chip.kat-haltung.active,
+.chip.kat-chip.kk-emotion.active,
+.chip.kat-chip.st-domain-3.active { color: #1f2d35; }
+.muster-kategorie-titel.kk-emotion .kategorie-count { color: #1f2d35; background: rgba(31,45,53,.14); }
+
+/* Durchgestrichener alter Name: bisher 75 % Deckkraft (3,6:1) */
+.anteil-alt { opacity: 1; }
+.muster-card:hover .anteil-alt { opacity: .85; }
+
+/* Videothek-Umschalter: Sammlungsfarben als Text auf getönter Fläche (2,4–4,4:1) */
+.videothek-switch .chip.vs-buddhaoma { color: #a04c37; }
+.videothek-switch .chip.vs-boundlessmovement { color: #5a6855; }
+.videothek-switch .chip.vs-erolanglotz { color: #7c5f39; }
+.videothek-switch .chip.vs-akramvignan { color: #7f5f2f; }
+.videothek-switch .chip.vs-act { color: #96523b; }
+.videothek-switch .chip.vs-schematherapie { color: #4f684d; }
+.videothek-switch .chip.vs-tepperwein { color: #4d6781; }
+.videothek-switch .chip.vs-eft { color: #885b26; }
+.videothek-switch .chip.vs-lebensweisheiten { color: #58674c; }
+.videothek-switch .chip.vs-eckharttolle,
+.videothek-switch .chip.vs-eckharttollemember { color: #725a7d; }
+.videothek-switch .chip.vs-buddhismus { color: #95522a; }
+.videothek-switch .chip.vs-coachinggrundlagen { color: #366b72; }
+.videothek-switch .chip.vs-silvanaschmitt { color: #8e5065; }
+/* aktive Chips behalten weiße Schrift auf voller Farbe */
+.videothek-switch .chip.active { color: #fff; }
+
+.videothek-switch .chip.vs-guntherschmidt { color: #285f80; }
+.videothek-switch .chip.vs-guntherschmidt.active { color: #fff; }
+
+/* Kategorie-Chips der Methodenbox sind auch ungewählt farbig gefüllt: dort weiße Schrift (5,6:1) */
+.chip.kat-chip.kat-grundannahme, .chip.kat-chip.kat-prozess, .chip.kat-chip.kat-werkzeug { color: #fff; }
+
+/* Zähler in farbigen Kategorie-Titeln: dunklere Blase statt heller (3,2:1 → über 4,5:1) */
+.kategorie-count { background: rgba(0,0,0,.2); }
