@@ -1,7 +1,7 @@
 /* Prozessqualität im Gewand der Hypnosystemik-App: Abstimmung der bestehenden Bausteine. */
 :root{
   --primary:#2f6d92; --primary-d:#1f4d69; --secondary:#79c2e6; --accent:#d1b28a;
-  --terracotta:#a8503a; --bg:#edf1f5; --card-bg:#fbfcfd; --ink:#131b21; --muted:#6d7d86; --muted-text:#4f5f68; --sage:#a0b4bd;
+  --terracotta:#a8503a; --bg:#edf1f5; --card-bg:#fbfcfd; --ink:#131b21; --muted:#586870; --muted-text:#4f5f68; --sage:#a0b4bd;
 }
 html{font-size:18px;}
 body{margin:0;padding:0;}
@@ -27,8 +27,8 @@ main.hs-main>.wrap{max-width:1320px;}
 .pq-baustein{--content-max:100%;}
 .pq-baustein main,.pq-baustein .wf-inhalt{max-width:none;padding:0;margin:0;}
 .pq-baustein header{background:none;color:inherit;padding:0;}
-.pq-baustein .card{border-radius:14px;border:none;box-shadow:0 2px 8px rgba(0,40,60,.07);transition:.2s;}
-.pq-baustein .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,40,60,.14);}
+.pq-baustein .card{border-radius:14px;border:none;box-shadow:0 2px 8px rgba(0,40,60,.07);transition:transform .2s,box-shadow .2s;}
+@media(hover:hover){.pq-baustein .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,40,60,.14);}}
 
 /* Suche */
 .pq-suchknopf{font-family:'Montserrat',sans-serif;}
@@ -72,3 +72,8 @@ html,body{overflow-x:hidden;}
 .hero .claim{max-width:980px;}
 .hero .pq-claim2{font-size:1rem;opacity:.88;margin-top:-10px;}
 @media(max-width:600px){.hero .pq-claim2{font-size:.95rem;}}
+
+/* Ziffern gleich breit, damit Zähler und Kennzahlen beim Wechsel nicht springen */
+.sl-zahl,.zaehler,.kennz b,.wf-zahl,.wf-nr,.faellig .gross{font-variant-numeric:tabular-nums;}
+/* Auswahlfarbe im Ton der Marke */
+::selection{background:rgba(78,218,217,.35);color:var(--ink);}

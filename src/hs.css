@@ -1,7 +1,7 @@
 /* Übernommen 1:1 aus hypnosystemik.mentaltraining.at (styles.css, Stand 04.10.2026).
    Umbenannt: .chip -> .hs-chip, .block -> .hs-block, damit die bestehenden Bausteine der Prozessqualität unberührt bleiben. */
 :root{--primary:#2f6d92;--primary-d:#1f4d69;--secondary:#79c2e6;--accent:#d1b28a;
---terracotta:#a8503a;--grey:#6d7d86;--sage:#a0b4bd;--bg:#edf1f5;--flaeche:#fbfcfd;
+--terracotta:#a8503a;--grey:#586870;--sage:#a0b4bd;--bg:#edf1f5;--flaeche:#fbfcfd;
 --ink:#131b21;--ink2:#2d3b45;--fokus:#c9a227;--linie:#dfe4e8;}
 *{box-sizing:border-box;}
 :focus-visible{outline:3px solid var(--fokus);outline-offset:3px;border-radius:4px;}

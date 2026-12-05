@@ -161,13 +161,13 @@ button:hover > .wf-pfeil, .wf-zugang:hover .wf-pfeil{ transform:translateX(4px);
 .wf-leiste-marke{ display:flex; align-items:center; gap:10px; background:none; border:0; color:#fff; padding:2px; border-radius:10px; }
 .wf-leiste-marke img{ width:36px; height:36px; border-radius:999px; object-fit:cover; box-shadow:0 0 0 1px rgba(255,255,255,.35); }
 .wf-leiste-marke span{ font:600 .72rem 'Montserrat',sans-serif; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.8); }
-.wf-leiste-zu{ position:absolute; right:14px; top:calc(18px + env(safe-area-inset-top,0px)); width:34px; height:34px; border-radius:999px; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.12); color:#fff; font-size:1.2rem; line-height:1; }
+.wf-leiste-zu{ position:absolute; right:14px; top:calc(18px + env(safe-area-inset-top,0px)); width:44px; height:44px; border-radius:999px; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.12); color:#fff; font-size:1.2rem; line-height:1; }
 .wf-leiste-kopf b{ display:block; font:600 1.45rem 'Playfair Display',serif; margin-top:14px; }
 .wf-leiste-gruppe{ margin:18px 10px 0; }
 .wf-leiste-gruppe small{ display:block; font:600 .68rem 'Montserrat',sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--stahl); padding:0 10px 6px; }
 .wf-leiste-gruppe button{ position:relative; display:flex; gap:12px; width:100%; text-align:left; background:none; border:1px solid transparent; border-radius:12px; padding:9px 10px; margin-bottom:2px; color:var(--ink); transition:transform .18s ease-out,background-color .18s,border-color .18s,box-shadow .18s; }
 .wf-leiste-gruppe button::before{ content:''; position:absolute; left:0; top:9px; bottom:9px; width:3px; border-radius:2px; background:var(--stahl); transform:scaleY(0); transition:transform .2s ease-out; }
-.wf-leiste-gruppe button:hover{ transform:translateX(3px); background:#fff; border-color:var(--linie-still); box-shadow:var(--schatten); }
+.wf-leiste-gruppe button:hover{ transform:none; background:#fff; border-color:var(--linie-still); box-shadow:var(--schatten); }
 .wf-leiste-gruppe button:hover::before,.wf-leiste-gruppe button.an::before{ transform:scaleY(1); }
 .wf-leiste-gruppe button.an{ background:#fff; border-color:var(--linie); box-shadow:var(--schatten); }
 .wf-nr{ font:600 .72rem 'Montserrat',sans-serif; color:var(--stahl); background:rgba(47,109,146,.08); border-radius:7px; padding:.15rem .4rem; height:fit-content; margin-top:2px; font-variant-numeric:tabular-nums; }
@@ -203,3 +203,5 @@ button:hover > .wf-pfeil, .wf-zugang:hover .wf-pfeil{ transform:translateX(4px);
   .wf-blaettern button.rechts{ text-align:left; }
 }
 .wf-leiste-kopf{ cursor:pointer; } .wf-leiste-kopf:hover b{ text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference){ .wf-leiste-gruppe button:hover{ transform:translateX(3px); } }
