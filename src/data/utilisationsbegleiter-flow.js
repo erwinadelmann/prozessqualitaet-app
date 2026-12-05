@@ -208,6 +208,12 @@ const MODUS1 = {
     type: 'reflect',
     prompt: 'Wie würden Sie dieser Situation morgen begegnen, in einer Woche?',
     storeAs: 'futurepace2',
+    next: 'm1_wunschbild_merkmale'
+  },
+  m1_wunschbild_merkmale: {
+    type: 'reflect',
+    prompt: 'Wie würden Sie bemerken, dass sich die Situation zu Ihrem Wunschbild hin verändert hat? Woran würden Sie das feststellen?',
+    storeAs: 'wunschbild_merkmale',
     next: 'm1_abschluss'
   },
   m1_abschluss: {
