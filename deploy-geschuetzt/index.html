@@ -18,6 +18,7 @@
     <script>window.ZUGANG = { app: 'prozessqualitaet', titel: 'Prozessqualität', untertitel: 'Utilisation und Methoden · Ihr Arbeitsraum', farbe: '#1f4d69', farbe2: '#123449', logo: '/icon-192.png', lokal: 'alle', eigenerZugaengeKnopf: true };</script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="/zugang-tor.js?v=2"></script>
+    <script>if ('serviceWorker' in navigator && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) { window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }); }</script>
   </head>
   <body>
     <div id="root"></div>
