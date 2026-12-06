@@ -18,6 +18,7 @@ import Wirkprinzipien from './components/Wirkprinzipien.jsx';
 import Ressourcen from './components/Ressourcen.jsx';
 import FokusKompass from './components/FokusKompass.jsx';
 import Videothek from './components/Videothek.jsx';
+import SinnPopup from './components/SinnPopup.jsx';
 import { Heute, Tagesrunde, Lernspiele, Fortschritt, Evidenz } from './lernen/Lernen.jsx';
 import { MUSTER, alleFragen } from './lernen/inhalt.js';
 import { D, useLernstand, faelligeListe } from './lernen/speicher.js';
@@ -182,7 +183,7 @@ function App(){
         <div className="wrap">
           <span className="privathinweis">Privater Lern- und Arbeitsraum · nur für Sie</span>
           <div className="herokopf-zeile">
-            <div className="herokopf"><img className="logo" src={logo} alt="Mental Training" /><h1>Prozessqualität</h1></div>
+            <div className="herokopf"><img className="logo" src={logo} alt="Mental Training" /><h1>Prozessqualität</h1><SinnPopup /></div>
             <div className="hero-knoepfe">
               <button className={'bu-hero' + (tab === 'kartei' ? ' an' : '')} type="button" onClick={() => geh('kartei')}><span className="bu-sym">◎</span><span><b>Kartei der Muster</b><small>{MUSTER.length} Anteile, würdigend benannt</small></span></button>
               <button className={'sb-hero' + (tab === 'begleiter' ? ' an' : '')} type="button" onClick={() => geh('begleiter')}><span className="sb-sym">◈</span><span><b>Utilisations-Begleiter</b><small>Schritt für Schritt im Gespräch</small></span></button>
