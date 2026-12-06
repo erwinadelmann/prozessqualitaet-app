@@ -9,7 +9,9 @@
   textarea, select { font-size: max(16px, 1em) !important; }
 }
 html, body { text-size-adjust: 100%; }
-body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+/* overscroll-behavior gehört auf html: Auf body (mit overflow-x:hidden aus pq-hs.css) blockiert es das Mausrad. */
+html { overscroll-behavior-y: none; }
+body { -webkit-tap-highlight-color: transparent; }
 
 /* ---------- Fokus ---------- */
 /* Gold #c9a227 erreicht auf hellem Grund nur 2,4:1 (verlangt 3:1): dort ein dunkler Ring,
